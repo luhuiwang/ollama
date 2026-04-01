@@ -59,3 +59,7 @@ yarn-error.log*
 
 # 临时目录
 custom/._____temp/
+
+# custom 目录隐藏文件
+custom/.msc
+custom/.mv
