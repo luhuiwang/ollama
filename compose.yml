@@ -1,0 +1,19 @@
+services:
+  ollama:
+    image: ollama/ollama
+    container_name: ollama  # 对应 --name ollama
+    restart: always  # 额外添加：容器异常退出时自动重启，增强稳定性
+    ports:
+      - "11434:11434"  # 对应 -p 11434:11434
+    volumes:
+      - ./data:/root/.ollama  # 对应 -v ollama:/root/.ollama（命名卷）
+      - ./custom:/custom:ro
+    runtime: nvidia  # 依赖 nvidia-container-toolkit，无 NVIDIA 环境需注释此行
+    environment:
+      - CUDA_VISIBLE_DEVICES=0,1
+      - OLLAMA_CONTEXT_LENGTH=256000
+#      - OLLAMA_KEEP_ALIVE=24h
+      - OLLAMA_HOST=0.0.0.0
+#      - OLLAMA_NUM_PARALLEL=2
+
+
