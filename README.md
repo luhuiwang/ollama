@@ -23,7 +23,8 @@ docker compose up -d
 ├── compose.yml          # Docker Compose 配置
 ├── custom/              # 自定义模型 Modelfile
 │   ├── qwen3.5-claude/  # Qwen3.5 Claude Distilled (4B + 9B)
-│   └── copaw-flash/     # CoPaw Flash (4B + 9B)
+│   ├── copaw-flash/     # CoPaw Flash (4B + 9B)
+│   └── carnice/         # Carnice (9B)
 └── data/                # Ollama 数据持久化（git 忽略）
 ```
 
@@ -39,6 +40,9 @@ bash create_ollama_models.sh
 
 cd custom/copaw-flash
 bash create_ollama_models.sh
+
+cd custom/carnice
+bash create_ollama_models.sh
 ```
 
 ## 模型列表
@@ -53,6 +57,8 @@ bash create_ollama_models.sh
 | copaw-flash | 9B | Q8_0 | copaw-flash-9b-q80 |
 | copaw-flash | 4B | Q4_K_M | copaw-flash-4b-q4km |
 | copaw-flash | 4B | Q8_0 | copaw-flash-4b-q80 |
+| carnice | 9B | Q4_K_M | carnice:9b-q4_k_m |
+| carnice | 9B | Q8_0 | carnice:9b-q8_0 |
 
 ## OpenClaw 兼容性测试
 
@@ -66,6 +72,8 @@ bash create_ollama_models.sh
 | copaw-flash | 9B | Q8_0 | ⬜ 未测试 | ⬜ 未测试 | ⬜ 未测试 | ⬜ 未测试 | - |
 | copaw-flash | 4B | Q4_K_M | ⬜ 未测试 | ⬜ 未测试 | ⬜ 未测试 | ⬜ 未测试 | - |
 | copaw-flash | 4B | Q8_0 | ⬜ 未测试 | ⬜ 未测试 | ⬜ 未测试 | ⬜ 未测试 | - |
+| carnice | 9B | Q4_K_M | ⬜ 未测试 | ⬜ 未测试 | ⬜ 未测试 | ⬜ 未测试 | - |
+| carnice | 9B | Q8_0 | ⬜ 未测试 | ⬜ 未测试 | ⬜ 未测试 | ⬜ 未测试 | - |
 
 **模型说明：**
 
@@ -73,6 +81,7 @@ bash create_ollama_models.sh
 |----------|------|
 | qwen3.5-claude | Claude 4.6 Opus Reasoning Distilled |
 | copaw-flash | CoPaw 专为 Agent 场景设计 |
+| carnice | 基于 Qwen3.5 的 Agent 模型 |
 
 ## 硬件环境
 

@@ -11,9 +11,9 @@ services:
     runtime: nvidia  # 依赖 nvidia-container-toolkit，无 NVIDIA 环境需注释此行
     environment:
       - CUDA_VISIBLE_DEVICES=0,1
-      - OLLAMA_CONTEXT_LENGTH=256000
+      - OLLAMA_CONTEXT_LENGTH=128000
 #      - OLLAMA_KEEP_ALIVE=24h
       - OLLAMA_HOST=0.0.0.0
 #      - OLLAMA_NUM_PARALLEL=2
-
+#      - OLLAMA_FLASH_ATTENTION=1
 
